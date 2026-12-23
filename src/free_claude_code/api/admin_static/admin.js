@@ -612,7 +612,11 @@ function populateConnectedAccountActions(provider, status, actions) {
     return;
   }
   const modes = Array.isArray(status.supported_login_modes) ? status.supported_login_modes : [];
-  const defaultMode = status.default_login_mode;
+  // The browser sign-in redirects to http://localhost:1455/..., which only works when
+  // this page is opened on the FCC machine itself. Remote users get the device code flow.
+  const isLocalPage = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(window.location.hostname);
+  const defaultMode =
+    !isLocalPage && modes.includes("device") ? "device" : status.default_login_mode;
   if (!["browser", "device"].includes(defaultMode) || !modes.includes(defaultMode)) {
     actions.appendChild(authButton("Retry", () => refreshConnectedAccount(provider)));
     return;

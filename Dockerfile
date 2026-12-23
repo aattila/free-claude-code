@@ -4,6 +4,11 @@ FROM python:3.14-slim
 
 RUN pip install --no-cache-dir uv
 
+# The version comes from git tags (hatch-vcs), but .git is not in the build context.
+# Pass the real one with --build-arg FCC_VERSION=<x.y.z>.
+ARG FCC_VERSION=0.0.0
+ENV SETUPTOOLS_SCM_PRETEND_VERSION=${FCC_VERSION}
+
 WORKDIR /app
 COPY . .
 # uv installs the interpreter and dependencies pinned in pyproject.toml / uv.lock

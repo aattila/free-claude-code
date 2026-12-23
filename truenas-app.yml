@@ -1,0 +1,17 @@
+# TrueNAS Apps > Discover Apps > Custom App > Install via YAML.
+# Build the image first on the TrueNAS shell:  sudo docker build -t free-claude-code:local .
+# TrueNAS custom apps cannot build images and want absolute host paths.
+services:
+  fcc:
+    image: free-claude-code:local
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      HOST: "0.0.0.0"
+      PROXY_AUTH_ENABLED: "true"
+      ANTHROPIC_AUTH_TOKEN: "change-me-long-random"
+      ADMIN_ALLOW_REMOTE: "true"
+      ADMIN_PASSWORD: "change-me-another-long-random"
+    volumes:
+      - /mnt/YOUR_POOL/apps/fcc:/data   # create this dataset or folder first
